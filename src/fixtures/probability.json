@@ -1,0 +1,482 @@
+{
+  "domain": "Counting & Probability (FINAL v2, transitive-reduced prereq DAG)",
+  "scope": "MATH Counting & Probability + GSM8K-level word problems; not full probability/statistics",
+  "node_count": 24,
+  "nodes": {
+    "sample_space": {
+      "type": "concept",
+      "name": "Пространство исходов и равновозможность",
+      "difficulty_instance": 1,
+      "difficulty_rationale": "Обычно нужно лишь явно назвать/перечислить исходы или понять, что они равновозможны.",
+      "dependency_depth": 0
+    },
+    "event_set_ops": {
+      "type": "concept",
+      "name": "События как множества: объединение, пересечение, дополнение",
+      "difficulty_instance": 1,
+      "difficulty_rationale": "Базовая нотация и смысл операций без длинных вычислений.",
+      "dependency_depth": 0
+    },
+    "independence_concept": {
+      "type": "concept",
+      "name": "Идея независимости событий",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "Концептуальная ловушка есть, но типовой инстанс можно держать на малых числах.",
+      "dependency_depth": 0
+    },
+    "random_var": {
+      "type": "concept",
+      "name": "Случайная величина как числовой результат опыта",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "Нужно перейти от события к числовой таблице, но вычислений немного.",
+      "dependency_depth": 0
+    },
+    "prob_as_ratio": {
+      "type": "skill",
+      "name": "Вероятность как доля благоприятных исходов",
+      "difficulty_instance": 1,
+      "difficulty_rationale": "Одно прямое деление: благоприятные исходы / все исходы.",
+      "dependency_depth": 1
+    },
+    "complement": {
+      "type": "skill",
+      "name": "Правило дополнения P(не A)=1−P(A)",
+      "difficulty_instance": 1,
+      "difficulty_rationale": "Одно вычитание из 1; глубокая применимость не делает инстанс трудным.",
+      "dependency_depth": 2
+    },
+    "multiplication_principle": {
+      "type": "skill",
+      "name": "Правило умножения в счёте",
+      "difficulty_instance": 1,
+      "difficulty_rationale": "Прямое перемножение числа вариантов по независимым позициям.",
+      "dependency_depth": 0
+    },
+    "addition_cases": {
+      "type": "skill",
+      "name": "Разбор случаев и сложение вариантов в счёте",
+      "difficulty_instance": 4,
+      "difficulty_rationale": "Даже ранний навык часто требует ветвления и контроля непересечения случаев.",
+      "dependency_depth": 0
+    },
+    "factorial": {
+      "type": "skill",
+      "name": "Факториалы и сокращение факториальных выражений",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "Формула простая, но есть умеренная нагрузка на сокращение и большие числа.",
+      "dependency_depth": 1
+    },
+    "permutations": {
+      "type": "skill",
+      "name": "Перестановки и упорядоченные размещения",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "Типовая задача решается одной формулой или коротким произведением.",
+      "dependency_depth": 2
+    },
+    "combinations": {
+      "type": "skill",
+      "name": "Сочетания C(n,k) и неупорядоченный выбор",
+      "difficulty_instance": 4,
+      "difficulty_rationale": "Нагрузка не в теме, а в выборе «делить/не делить» и в двойном счёте.",
+      "dependency_depth": 2
+    },
+    "restricted_counting": {
+      "type": "skill",
+      "name": "Счёт с ограничениями: без повторов, с запретами, с позиционными условиями",
+      "difficulty_instance": 4,
+      "difficulty_rationale": "Много типовых ошибок: пересечения случаев, ведущий ноль, повторный счёт.",
+      "dependency_depth": 1
+    },
+    "stars_bars": {
+      "type": "skill",
+      "name": "Звёзды и перегородки / распределение одинаковых объектов",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "Одна идея, но требуется правильно перевести условие в модель выбора позиций.",
+      "dependency_depth": 3
+    },
+    "mut_excl_add": {
+      "type": "skill",
+      "name": "Сложение вероятностей несовместных событий",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "Формула простая, но нужно проверить, что события не пересекаются.",
+      "dependency_depth": 2
+    },
+    "inclusion_exclusion": {
+      "type": "skill",
+      "name": "Включения-исключения для 2–3+ событий/множеств",
+      "difficulty_instance": 5,
+      "difficulty_rationale": "Высокая вероятность ошибки на пересечениях, особенно для 3 множеств.",
+      "dependency_depth": 3
+    },
+    "conditional_prob": {
+      "type": "skill",
+      "name": "Условная вероятность P(A|B)",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "На таблице 2×2 или маленьком дереве это один пересчёт знаменателя.",
+      "dependency_depth": 2
+    },
+    "probability_chain_rule": {
+      "type": "skill",
+      "name": "Правило умножения вероятностей P(A∩B)=P(A)P(B|A)",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "При двух шагах и круглых числах это прямое умножение условных вероятностей.",
+      "dependency_depth": 3
+    },
+    "total_probability": {
+      "type": "skill",
+      "name": "Формула полной вероятности / разбиение на ветви",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "Для двух ветвей это короткая взвешенная сумма, хотя зависимостно навык глубокий.",
+      "dependency_depth": 3
+    },
+    "independence_apply": {
+      "type": "skill",
+      "name": "Проверка и применение независимости",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "Главная нагрузка — не перепутать независимость и несовместность.",
+      "dependency_depth": 2
+    },
+    "bayes": {
+      "type": "skill",
+      "name": "Теорема Байеса для двух гипотез / базовых частот",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "Выбраны лёгкие инстансы: две гипотезы, круглые числа, короткая дробь.",
+      "dependency_depth": 4
+    },
+    "tree_diagrams": {
+      "type": "skill",
+      "name": "Деревья исходов и последовательные вероятностные опыты",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "Нужно удерживать несколько ветвей и аккуратно суммировать нужные листья.",
+      "dependency_depth": 4
+    },
+    "discrete_distribution": {
+      "type": "skill",
+      "name": "Дискретное распределение в виде таблицы значений и вероятностей",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "Типовой инстанс — заполнить или прочитать маленькую таблицу.",
+      "dependency_depth": 2
+    },
+    "expected_value": {
+      "type": "skill",
+      "name": "Математическое ожидание дискретной случайной величины",
+      "difficulty_instance": 4,
+      "difficulty_rationale": "Длинные суммы и построение распределения дают высокую вычислительную нагрузку.",
+      "dependency_depth": 3
+    },
+    "binomial_probability": {
+      "type": "skill",
+      "name": "Биномиальная вероятность ровно/хотя бы k успехов",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "Для малого n умеренно: сочетание, степень p и иногда дополнение.",
+      "dependency_depth": 3
+    }
+  },
+  "prerequisites": {
+    "prob_as_ratio": [
+      "sample_space"
+    ],
+    "complement": [
+      "prob_as_ratio",
+      "event_set_ops"
+    ],
+    "mut_excl_add": [
+      "prob_as_ratio",
+      "event_set_ops"
+    ],
+    "inclusion_exclusion": [
+      "mut_excl_add"
+    ],
+    "conditional_prob": [
+      "prob_as_ratio",
+      "event_set_ops"
+    ],
+    "probability_chain_rule": [
+      "conditional_prob"
+    ],
+    "total_probability": [
+      "conditional_prob",
+      "mut_excl_add",
+      "complement"
+    ],
+    "independence_apply": [
+      "prob_as_ratio",
+      "event_set_ops",
+      "independence_concept"
+    ],
+    "bayes": [
+      "probability_chain_rule",
+      "total_probability"
+    ],
+    "discrete_distribution": [
+      "random_var",
+      "prob_as_ratio"
+    ],
+    "expected_value": [
+      "discrete_distribution"
+    ],
+    "tree_diagrams": [
+      "multiplication_principle",
+      "probability_chain_rule"
+    ],
+    "factorial": [
+      "multiplication_principle"
+    ],
+    "permutations": [
+      "factorial"
+    ],
+    "combinations": [
+      "factorial"
+    ],
+    "restricted_counting": [
+      "multiplication_principle",
+      "addition_cases"
+    ],
+    "stars_bars": [
+      "combinations",
+      "addition_cases"
+    ],
+    "binomial_probability": [
+      "combinations",
+      "independence_apply"
+    ]
+  },
+  "task_family_hyperedges": {
+    "TF01 базовый счёт по позициям": [
+      "multiplication_principle",
+      "addition_cases"
+    ],
+    "TF02 перестановки, слова, упорядоченные размещения": [
+      "factorial",
+      "permutations",
+      "multiplication_principle"
+    ],
+    "TF03 неупорядоченный выбор и комитеты": [
+      "combinations",
+      "factorial",
+      "multiplication_principle"
+    ],
+    "TF04 счёт с ограничениями и запретами": [
+      "restricted_counting",
+      "addition_cases",
+      "multiplication_principle",
+      "combinations",
+      "permutations"
+    ],
+    "TF05 распределение одинаковых объектов": [
+      "stars_bars",
+      "combinations",
+      "addition_cases"
+    ],
+    "TF06 базовая вероятность одного события": [
+      "sample_space",
+      "prob_as_ratio",
+      "complement"
+    ],
+    "TF07 объединение событий и пересечения": [
+      "event_set_ops",
+      "mut_excl_add",
+      "inclusion_exclusion",
+      "complement"
+    ],
+    "TF08 условная вероятность по таблице или подмножеству": [
+      "conditional_prob",
+      "prob_as_ratio",
+      "event_set_ops"
+    ],
+    "TF09 последовательные опыты и деревья": [
+      "tree_diagrams",
+      "probability_chain_rule",
+      "conditional_prob",
+      "complement"
+    ],
+    "TF10 независимые события и повторные испытания": [
+      "independence_apply",
+      "independence_concept",
+      "prob_as_ratio",
+      "complement"
+    ],
+    "TF11 Байес и базовые частоты": [
+      "bayes",
+      "total_probability",
+      "conditional_prob",
+      "probability_chain_rule",
+      "complement"
+    ],
+    "TF12 распределения, ожидание, биномиальные задачи": [
+      "random_var",
+      "discrete_distribution",
+      "expected_value",
+      "binomial_probability",
+      "combinations",
+      "independence_apply"
+    ]
+  },
+  "topological_levels": {
+    "L0": [
+      "addition_cases",
+      "event_set_ops",
+      "independence_concept",
+      "multiplication_principle",
+      "random_var",
+      "sample_space"
+    ],
+    "L1": [
+      "factorial",
+      "prob_as_ratio",
+      "restricted_counting"
+    ],
+    "L2": [
+      "combinations",
+      "complement",
+      "conditional_prob",
+      "discrete_distribution",
+      "independence_apply",
+      "mut_excl_add",
+      "permutations"
+    ],
+    "L3": [
+      "binomial_probability",
+      "expected_value",
+      "inclusion_exclusion",
+      "probability_chain_rule",
+      "stars_bars",
+      "total_probability"
+    ],
+    "L4": [
+      "bayes",
+      "tree_diagrams"
+    ]
+  },
+  "topological_order": [
+    "addition_cases",
+    "event_set_ops",
+    "independence_concept",
+    "multiplication_principle",
+    "random_var",
+    "sample_space",
+    "factorial",
+    "restricted_counting",
+    "prob_as_ratio",
+    "combinations",
+    "permutations",
+    "complement",
+    "conditional_prob",
+    "discrete_distribution",
+    "independence_apply",
+    "mut_excl_add",
+    "stars_bars",
+    "probability_chain_rule",
+    "expected_value",
+    "binomial_probability",
+    "inclusion_exclusion",
+    "total_probability",
+    "tree_diagrams",
+    "bayes"
+  ],
+  "metrics": {
+    "spearman_depth_difficulty": 0.412,
+    "order_inversions_pct_ignore_ties": 27.7,
+    "order_inversions_raw": {
+      "discordant_pairs": 46,
+      "comparable_untied_pairs": 166
+    },
+    "max_dependency_depth": 4,
+    "dag_acyclic": true,
+    "divergent_nodes_definition": "deep_light: depth >= 3 and difficulty <= 2; shallow_heavy: depth <= 2 and difficulty >= 4",
+    "deep_light_nodes": [
+      "probability_chain_rule",
+      "total_probability",
+      "bayes"
+    ],
+    "shallow_heavy_nodes": [
+      "addition_cases",
+      "combinations",
+      "restricted_counting"
+    ],
+    "divergent_node_count": 6,
+    "task_family_node_coverage": {
+      "uncovered_nodes": [],
+      "nodes_used_once_count": 13,
+      "hub_nodes_used_4plus": [
+        "complement",
+        "multiplication_principle",
+        "combinations"
+      ]
+    }
+  },
+  "acceptance_checklist": [
+    {
+      "criterion": "Сложность назначена по нагрузке инстансов, а не по продвинутости темы",
+      "threshold": "да/нет",
+      "value": "да; значения не менялись в v2"
+    },
+    {
+      "criterion": "Spearman(глубина зависимостей, сложность)",
+      "threshold": "<= 0.6",
+      "value": 0.412
+    },
+    {
+      "criterion": "Дивергентные навыки обоих типов",
+      "threshold": ">= 3-4",
+      "value": "6 total: deep-light=3, shallow-heavy=3"
+    },
+    {
+      "criterion": "DAG ацикличен, рёбра — подлинные пререквизиты",
+      "threshold": "да/нет",
+      "value": "да; 5 транзитивно избыточных рёбер удалены"
+    },
+    {
+      "criterion": "Покрытие узлов гиперрёбрами",
+      "threshold": "нет забытых узлов",
+      "value": "да"
+    }
+  ],
+  "changes_from_draft": [
+    "Убрана жёсткая зависимость independence от probability_chain_rule/mult_rule: независимость можно проверять и применять по определению P(A∩B)=P(A)P(B) или по смыслу, без обязательного освоения условного правила умножения.",
+    "Убрана жёсткая зависимость binomial_probability от probability_chain_rule/mult_rule: для биномиальной формулы достаточно сочетаний и идеи независимых повторных испытаний; правило цепочки может быть альтернативным объяснением, но не обязательным пререквизитом.",
+    "Добавлены узлы sample_space, probability_chain_rule, total_probability, restricted_counting, stars_bars: они закрывают реальные семейства задач и разрывы в цепочке от счёта к вероятности.",
+    "Сложность сохранена как нагрузка конкретного инстанса: Bayes и total_probability оставлены лёгкими, а addition_cases, combinations, restricted_counting, inclusion_exclusion — тяжёлыми независимо от глубины.",
+    "Гиперрёбра расширены с 10 до 12, чтобы покрыть ограничения/запреты, stars-and-bars, базовые частоты и распределения/ожидание без искусственного объединения разных типов задач."
+  ],
+  "version": "v2_after_feedback_A1_A2",
+  "feedback_applied": {
+    "source_files": [
+      "L2T_graph_feedback_for_expert.md",
+      "L2T_deep_domain_analysis.md"
+    ],
+    "A1_transitive_edges_removed": [
+      [
+        "multiplication_principle",
+        "permutations"
+      ],
+      [
+        "multiplication_principle",
+        "combinations"
+      ],
+      [
+        "event_set_ops",
+        "inclusion_exclusion"
+      ],
+      [
+        "conditional_prob",
+        "bayes"
+      ],
+      [
+        "prob_as_ratio",
+        "tree_diagrams"
+      ]
+    ],
+    "A2_hyperedge_patch": "Added random_var to TF12 distributions/expectation/binomial family.",
+    "notes": [
+      "Removed only edges for which an alternative prerequisite path already existed and the intermediate node carries the dependency.",
+      "No node difficulties were changed; probe-instance work is documented as next step, not silently edited."
+    ]
+  },
+  "changes_from_v1": [
+    "Удалены 5 транзитивно избыточных prerequisite-рёбер согласно фидбэку A1.",
+    "random_var добавлен в TF12, чтобы не оставался узлом без прямого task-family покрытия.",
+    "Пересчитаны глубины, топосортировка, Spearman, инверсии и дивергентные узлы.",
+    "Сложности не изменялись: корректировка C2 требует probe-инстансов, не подгонки."
+  ]
+}

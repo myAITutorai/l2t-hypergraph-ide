@@ -1,0 +1,226 @@
+{
+  "domain": "Control: Arithmetic & Number Techniques",
+  "version": "control_v1",
+  "purpose": "flat control domain for L2T Pilot 1",
+  "nodes": {
+    "integer_arithmetic": {
+      "type": "skill",
+      "name": "Целочисленные вычисления",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "типовой инстанс требует нескольких арифметических действий без ветвления"
+    },
+    "decimal_operations": {
+      "type": "skill",
+      "name": "Действия с десятичными дробями",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "позиционная запись и перенос запятой дают умеренную счётную нагрузку"
+    },
+    "fraction_operations": {
+      "type": "skill",
+      "name": "Действия с обыкновенными дробями",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "нужно привести к общему знаменателю или сократить результат"
+    },
+    "mixed_numbers": {
+      "type": "skill",
+      "name": "Смешанные числа",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "обычно нужен перевод между смешанной и неправильной дробью"
+    },
+    "percentages": {
+      "type": "skill",
+      "name": "Проценты",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "типовая задача — перевод процента в множитель и одно-два действия"
+    },
+    "ratios_proportions": {
+      "type": "skill",
+      "name": "Отношения и пропорции",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "часто требуется найти масштаб или неизвестный член пропорции"
+    },
+    "unit_conversion": {
+      "type": "skill",
+      "name": "Перевод единиц измерения",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "обычно одно умножение/деление на коэффициент"
+    },
+    "rounding_estimation": {
+      "type": "skill",
+      "name": "Округление и прикидка",
+      "difficulty_instance": 1,
+      "difficulty_rationale": "одно локальное решение по ближайшему разряду"
+    },
+    "divisibility_tests": {
+      "type": "skill",
+      "name": "Признаки делимости",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "надо проверить один или несколько признаков по цифрам числа"
+    },
+    "prime_factorization": {
+      "type": "skill",
+      "name": "Разложение на простые множители",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "требуется последовательное деление и контроль оставшегося множителя"
+    },
+    "gcd_lcm": {
+      "type": "skill",
+      "name": "НОД и НОК",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "типовой инстанс требует сравнить делители/кратные или применить алгоритм"
+    },
+    "order_of_operations": {
+      "type": "skill",
+      "name": "Порядок действий",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "нагрузка в отслеживании скобок и приоритета операций"
+    },
+    "negative_numbers": {
+      "type": "skill",
+      "name": "Отрицательные числа",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "типовая ошибка — знак при сложении/умножении"
+    },
+    "absolute_value": {
+      "type": "skill",
+      "name": "Модуль числа",
+      "difficulty_instance": 1,
+      "difficulty_rationale": "одно прямое применение идеи расстояния от нуля"
+    },
+    "basic_exponents": {
+      "type": "skill",
+      "name": "Базовые степени",
+      "difficulty_instance": 2,
+      "difficulty_rationale": "прямая подстановка или вычисление малой степени"
+    },
+    "scientific_notation": {
+      "type": "skill",
+      "name": "Научная нотация",
+      "difficulty_instance": 3,
+      "difficulty_rationale": "нужно совместить степень десяти и перенос десятичной точки"
+    }
+  },
+  "prerequisites": {
+    "prime_factorization": [
+      "divisibility_tests"
+    ],
+    "scientific_notation": [
+      "basic_exponents"
+    ]
+  },
+  "task_family_hyperedges": {
+    "TF01 целочисленные вычисления": [
+      "integer_arithmetic",
+      "order_of_operations",
+      "negative_numbers"
+    ],
+    "TF02 дроби и смешанные числа": [
+      "fraction_operations",
+      "mixed_numbers"
+    ],
+    "TF03 десятичные дроби и округление": [
+      "decimal_operations",
+      "rounding_estimation"
+    ],
+    "TF04 проценты": [
+      "percentages"
+    ],
+    "TF05 отношения и пропорции": [
+      "ratios_proportions"
+    ],
+    "TF06 перевод единиц": [
+      "unit_conversion"
+    ],
+    "TF07 делимость": [
+      "divisibility_tests"
+    ],
+    "TF08 простые множители": [
+      "prime_factorization"
+    ],
+    "TF09 НОД и НОК": [
+      "gcd_lcm"
+    ],
+    "TF10 модуль и расстояние на числовой прямой": [
+      "absolute_value",
+      "negative_numbers"
+    ],
+    "TF11 степени": [
+      "basic_exponents"
+    ],
+    "TF12 научная нотация": [
+      "scientific_notation",
+      "basic_exponents",
+      "decimal_operations"
+    ]
+  },
+  "rejected_prerequisite_edges": [
+    {
+      "candidate_edge": "fraction_operations → percentages",
+      "decision": "rejected",
+      "reason": "проценты можно решать как x/100 или множитель, без предварительного мастерства действий с дробями"
+    },
+    {
+      "candidate_edge": "fraction_operations → ratios_proportions",
+      "decision": "rejected",
+      "reason": "отношения и пропорции можно решать через масштабные таблицы и умножение, не требуя отдельного навыка дробей"
+    },
+    {
+      "candidate_edge": "prime_factorization → gcd_lcm",
+      "decision": "rejected",
+      "reason": "НОД/НОК решаются также перебором делителей/кратных или алгоритмом Евклида; разложение на простые множители не является единственным жёстким путём"
+    },
+    {
+      "candidate_edge": "integer_arithmetic → negative_numbers",
+      "decision": "rejected",
+      "reason": "задачи на отрицательные числа могут проверять локальные правила знаков без полного навыка целочисленных вычислений"
+    },
+    {
+      "candidate_edge": "fraction_operations → mixed_numbers",
+      "decision": "rejected",
+      "reason": "перевод смешанного числа в неправильную дробь — отдельный короткий приём, а не обязательно следствие полного навыка операций с дробями"
+    },
+    {
+      "candidate_edge": "decimal_operations → percentages",
+      "decision": "rejected",
+      "reason": "проценты можно считать через деление на 100 и пропорцию; десятичная арифметика полезна, но не обязательна"
+    }
+  ],
+  "metrics": {
+    "node_count": 16,
+    "prerequisite_edge_count": 2,
+    "flat_depth0_count": 14,
+    "flat_depth0_pct": 87.5,
+    "max_depth": 1,
+    "depth_ge2_count": 0,
+    "dag_acyclic": true,
+    "levels": {
+      "0": [
+        "absolute_value",
+        "basic_exponents",
+        "decimal_operations",
+        "divisibility_tests",
+        "fraction_operations",
+        "gcd_lcm",
+        "integer_arithmetic",
+        "mixed_numbers",
+        "negative_numbers",
+        "order_of_operations",
+        "percentages",
+        "ratios_proportions",
+        "rounding_estimation",
+        "unit_conversion"
+      ],
+      "1": [
+        "prime_factorization",
+        "scientific_notation"
+      ]
+    },
+    "spearman_depth_difficulty": 0.452,
+    "acceptance": {
+      "depth0_pct_ge_80": true,
+      "max_depth_le_1": true,
+      "depth_ge2_eq_0": true,
+      "edge_count_minimal": true
+    }
+  }
+}

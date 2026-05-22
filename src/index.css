@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  background: #f8fafc;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Thin, unobtrusive scrollbars on every scrollable area. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Resize handle (react-resizable-panels) — a thin, hover-revealed bar. */
+.resize-handle-h {
+  position: relative;
+  flex: 0 0 6px;
+  background: transparent;
+  cursor: ew-resize;
+  outline: none;
+  transition: background-color 120ms;
+}
+.resize-handle-h::before {
+  content: "";
+  position: absolute;
+  inset: 0 2px;
+  border-left: 1px solid #e2e8f0;
+  transition: border-color 120ms;
+}
+.resize-handle-h:hover,
+.resize-handle-h:active {
+  background: rgba(124, 58, 237, 0.12);
+}
+.resize-handle-h:active::before {
+  border-color: #7c3aed;
+}
